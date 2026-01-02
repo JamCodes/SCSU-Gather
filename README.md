@@ -1,137 +1,102 @@
-# Hotel Booker 🏨
- 
-A full-stack hotel booking application with secure user authentication. Built with Node.js, Express, and MySQL.
- 
-## Features
- 
-- User Registration with secure password hashing (bcrypt)
-- User Login with session management
- 
-## Tech Stack
- 
-**Frontend:**
-- HTML5
-- CSS3
-- Vanilla JavaScript
- 
-**Backend:**
-- Node.js
-- Express.js (CommonJS)
-- bcrypt (password hashing)
-- express-session (session management)
-- dotenv (environment variables)
- 
-**Database:**
-- MySQL / MariaDB
- 
-## Project Structure
- 
-```
-HotelBooker/
-├── backend/
-│   ├── db.js              # Database connection pool
-│   ├── server.js          # Express server and API endpoints
-│   ├── package.json       # Node.js dependencies
-│   └── .env               # Environment variables (not in repo)
-├── public/
-│   ├── login.html         # Login page
-│   ├── register.html      # Registration page
-│   ├── main.html          # Landing page
-│   ├── success.html       # Success page after login
-│   ├── css/               # Stylesheets
-│   └── js/
-│       └── client.js      # Client-side form handling
-├── hotel_booker.sql       # Database schema
-└── README.md
-```
- 
-## Local Setup Instructions
- 
-### Prerequisites
- 
-Make sure you have the following installed on your machine:
-- [Node.js](https://nodejs.org/) (v14 or higher)
-- [MySQL](https://dev.mysql.com/downloads/) or [MySQL Workbench](https://www.mysql.com/products/workbench/)
-- Git
- 
-### Step 1: Clone the Repository
- 
-```bash
-git clone https://github.com/ShaneKanterman04/HotelBooker.git
-cd HotelBooker
-```
- 
-### Step 2: Set Up the Database
- 
-1. **Start your MySQL server** (make sure MySQL is running)
- 
-2. **Open MySQL Workbench** or use the MySQL command line
- 
-3. **Run the SQL schema:**
- 
-   **Option A - Using MySQL Workbench:**
-   - Open MySQL Workbench
-   - Connect to your local MySQL server
-   - Open the `hotel_booker.sql` file
-   - Execute the SQL script
- 
-   **Option B - Using Terminal:**
+# SCSU GATHER
+
+## How to Run This Project
+
+### Setup
+
+1. **Navigate to the Project Root**
+
    ```bash
-   mysql -u root -p < hotel_booker.sql
+   cd termproject-team-4
    ```
- 
-4. **Verify the database was created:**
+
+2. **Install Packages**
+
    ```bash
-   mysql -u root -p -e "USE hotel_booker; SHOW TABLES;"
+   npm install
    ```
- 
-### Step 3: Configure Environment Variables
- 
-1. **Navigate to the backend folder:**
+
+3. **Start the Server**
+
+   Run the following command:
+
    ```bash
-   cd backend
+   npm run dev
    ```
- 
-2. **Create a `.env` file:**
+
+   If the above doesn't work, try:
+
    ```bash
-   touch .env
+   npm index
    ```
- 
-3. **Add your database credentials**:
-   ```env
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASS=your_mysql_password_here
-   DB_NAME=hotel_booker
-   PORT=3000
+
+### Create Database
+
+1. **Navigate to the Database Directory**
+
+   ```bash
+   cd server/db
    ```
- 
-### Step 4: Install Dependencies in the backend directory
- 
-```bash
-npm install
-```
-This will install all required packages:
-- express
-- mysql2
-- bcrypt
-- dotenv
-- express-session
- 
-### Step 5: Start the Server
- 
-```bash
-node server.js
-```
- 
-You should see:
-```
-Hotel Booker server running on port 3000
-```
- 
-### Step 6: Access the Application
- 
-Open your browser and navigate to:
-```
-http://localhost:3000
-```
+
+2. **Create the Database**
+
+   ```bash
+   node createDB.js
+   ```
+
+### Create Tables
+
+1. **Navigate to the CRUD Directory**
+
+  The path to the CRUD directory is termproject-team-4/server/CRUD
+
+2. **Create the Tables**
+
+   ```bash
+   node create-tables.js
+   ```
+
+3. **Confirm Table Creation**
+
+   Run the script to view the tables:
+
+   ```bash
+   node view-tables.js
+   ```
+
+   If all tables are not created, re-run the table creation script:
+
+   ```bash
+   node create-tables.js
+   ```
+
+### View the App
+
+1. **Launch the App in Your Browser**
+
+   Open your browser and go to:
+
+   ```
+   localhost
+   ```
+
+2. **Port Configuration**
+
+   The default port number is `80`.  
+   To use a different port, update the server configuration and restart the server.
+
+---
+
+## Screenshots
+
+### Landing Page
+![alt text](image.png)
+
+### Auth Page
+![alt text](image-1.png)
+
+### Main Dashboard
+![alt text](image-2.png)
+
+### Event Management Dashboard
+![alt text](image-6.png)
